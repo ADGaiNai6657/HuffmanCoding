@@ -4,11 +4,11 @@ project(HuffmanCoding)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(HuffmanCoding
-    main.cpp
-    encoder/Encoder.cpp
-    decoder/Decoder.cpp
+        src/main.cpp
+        src/encoder/Encoder.cpp
+        src/decoder/Decoder.cpp
 )
-target_include_directories(HuffmanCoding PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_include_directories(HuffmanCoding PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_compile_definitions(HuffmanCoding PRIVATE
     HUFFMAN_DATASET="${CMAKE_CURRENT_SOURCE_DIR}/Dataset/Pride and Prejudice.txt"
 )
