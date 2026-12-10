@@ -14,12 +14,12 @@ auto encodeFile(const std::filesystem::path& inputPath,
     char byte;
     while (input.get(byte)) {
         ++frequencies[static_cast<unsigned char>(byte)];
-    }
+    }   //制作频数表
     if (!input.eof() || input.bad()) {
         throw std::runtime_error("无法读取原文件 " + inputPath.string());
     }
-    input.clear();
-    input.seekg(0);
+    input.clear();  //清空input缓冲区
+    input.seekg(0); //重置光标位置
 
     std::ofstream output(encodedPath, std::ios::binary);
     if (!output) {
@@ -38,10 +38,10 @@ auto encodeFile(const std::filesystem::path& inputPath,
     int used = 0;
 
     // 每 8 位写出一个字节，末尾不足 8 位时在低位补零。
-    while (input.get(byte)) {
-        for (const auto bit : codes[static_cast<unsigned char>(byte)]) {
-            packed = static_cast<unsigned char>((packed << 1) | (bit == '1'));
-            if (++used == 8) {
+    while (input.get(byte)) {   //外层while遍历每一个codes[i]
+        for (const auto bit : codes[static_cast<unsigned char>(byte)]) {    //内层for遍历每一个codes[i]的每一个bit
+            packed = static_cast<unsigned char>((packed << 1) | (bit == '1'));  //通过位运算恢复出原来的编码
+            if (++used == 8) {  //已经使用了八个bit?发射出去.仅负责打包并发射,decode规则并不过问是否在一个byte内
                 output.put(static_cast<char>(packed));
                 packed = 0;
                 used = 0;
